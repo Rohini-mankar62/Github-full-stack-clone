@@ -1,0 +1,227 @@
+
+.github-navbar {
+  height: 60px;
+  background: #010409;
+  border-bottom: 1px solid #30363d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: #f0f6fc;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.github-logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.github-logo {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: white;
+}
+
+.navbar-menu-btn {
+  width: 32px;
+  height: 32px;
+  background: #010409;
+  color: #f0f6fc;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.navbar-dashboard-title {
+  color: #f0f6fc;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navbar-dashboard-title:hover {
+  color: #58a6ff;
+}
+
+.navbar-search {
+  height: 32px;
+  width: 205px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  gap: 8px;
+  color: #8b949e;
+}
+
+.navbar-search input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f0f6fc;
+  font-size: 12px;
+}
+
+.navbar-search input::placeholder {
+  color: #8b949e;
+}
+
+.search-shortcut {
+  border: 1px solid #484f58;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 11px;
+}
+
+.navbar-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.navbar-icon-btn:hover,
+.navbar-create-btn:hover,
+.navbar-menu-btn:hover {
+  background: #21262d;
+}
+
+.navbar-divider {
+  width: 1px;
+  height: 23px;
+  background: #30363d;
+}
+
+.navbar-create-btn {
+  height: 32px;
+  min-width: 42px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #f0f6fc;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid #484f58;
+}
+
+.navbar-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 650px) {
+  .github-navbar {
+    padding: 0 10px;
+  }
+
+  .navbar-left,
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-search {
+    width: 110px;
+  }
+
+  .navbar-search input {
+    font-size: 10px;
+  }
+
+  .navbar-dashboard-title {
+    font-size: 12px;
+  }
+
+  .navbar-icon-btn:nth-of-type(2),
+  .navbar-icon-btn:nth-of-type(3),
+  .navbar-divider {
+    display: none;
+  }
+}
+
+.github-menu {
+  position: absolute;
+  top: 55px;
+  left: 15px;
+  width: 260px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 200;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.github-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  color: #f0f6fc;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #30363d;
+  margin-bottom: 8px;
+}
+
+.github-menu-header button {
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.github-menu > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  color: #c9d1d9;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.github-menu > a:hover {
+  background: #21262d;
+  color: #58a6ff;
+}
+
+.github-menu > a span {
+  width: 20px;
+  font-size: 17px;
+}

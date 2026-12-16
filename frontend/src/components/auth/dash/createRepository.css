@@ -1,0 +1,154 @@
+
+.create-repo-page {
+  min-height: 100vh;
+  background: #0d1117;
+  color: #e6edf3;
+  padding: 55px 20px;
+}
+
+.create-repo-container {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+}
+
+.create-repo-heading {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #30363d;
+  margin-bottom: 28px;
+}
+
+.create-repo-heading h1 {
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.create-repo-heading p,
+.form-group small,
+.visibility-option small {
+  color: #8b949e;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  color: #e6edf3;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #58a6ff;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 8px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.visibility-section {
+  padding: 20px 0;
+  border-top: 1px solid #30363d;
+  border-bottom: 1px solid #30363d;
+}
+
+.visibility-section h3 {
+  font-size: 17px;
+  margin-top: 0;
+}
+
+.visibility-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin-top: 12px;
+  border: 1px solid #30363d;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.visibility-option input {
+  margin-top: 5px;
+  accent-color: #238636;
+}
+
+.visibility-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.repo-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.repo-form-buttons button {
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: 1px solid #30363d;
+}
+
+.cancel-btn {
+  color: #e6edf3;
+  background: #21262d;
+}
+
+.create-btn {
+  color: white;
+  background: #238636;
+}
+
+.create-btn:hover {
+  background: #2ea043;
+}
+
+.create-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.repo-error {
+  color: #ff7b72;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .create-repo-container {
+    padding: 20px;
+  }
+
+  .create-repo-heading h1 {
+    font-size: 22px;
+  }
+
+  .repo-form-buttons {
+    flex-direction: column;
+  }
+}
