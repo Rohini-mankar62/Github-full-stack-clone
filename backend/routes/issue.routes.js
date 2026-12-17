@@ -7,13 +7,13 @@ const authorizeMiddleware = require("../middleware/authorizeMiddleware");
 
 const issueRouter = express.Router();
 
-// Get all issues of a repository
+// Get all issues
 issueRouter.get(
     "/repo/:id/issues",
     issueController.getAllIssues
 );
 
-// Create issue (repository owner only)
+// Create issue
 issueRouter.post(
     "/repo/:id/issues",
     authMiddleware,
@@ -21,23 +21,23 @@ issueRouter.post(
     issueController.createIssue
 );
 
-// Get a single issue
+// Get single issue
 issueRouter.get(
     "/issues/:id",
     issueController.getIssueById
 );
 
-// Update issue (repository owner only)
+// Update issue
 issueRouter.put(
-    "/repo/:repoId/issues/:id",
+    "/repo/:repoId/issues/:issueId",
     authMiddleware,
     authorizeMiddleware,
     issueController.updateIssueById
 );
 
-// Delete issue (repository owner only)
+// Delete issue
 issueRouter.delete(
-    "/repo/:repoId/issues/:id",
+    "/repo/:repoId/issues/:issueId",
     authMiddleware,
     authorizeMiddleware,
     issueController.deleteIssueById

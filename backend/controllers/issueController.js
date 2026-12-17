@@ -38,7 +38,7 @@ async function createIssue(req, res) {
 
 // UPDATE ISSUE
 async function updateIssueById(req, res) {
-    const { id } = req.params;
+    const { issueId: id } = req.params;
     const { title, description, status } = req.body;
 
     try {
@@ -78,7 +78,7 @@ async function updateIssueById(req, res) {
 
 // DELETE ISSUE
 async function deleteIssueById(req, res) {
-    const { id } = req.params;
+  const { issueId: id } = req.params;
 
     try {
         if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -113,6 +113,8 @@ async function deleteIssueById(req, res) {
 }
 
 // GET ALL ISSUES
+
+// GET ALL ISSUES
 async function getAllIssues(req, res) {
     const { id } = req.params;
 
@@ -125,7 +127,9 @@ async function getAllIssues(req, res) {
 
         const issues = await Issue.find({
             repository: id
-        }).sort({ _id: -1 });
+        })
+        .populate("labels")
+        .sort({ _id: -1 });
 
         res.status(200).json(issues);
 
@@ -146,7 +150,7 @@ async function getIssueById(req, res) {
             });
         }
 
-        const issue = await Issue.findById(id);
+        const issue = await Issue.findById(id).populate("labels");
 
         if (!issue) {
             return res.status(404).json({
@@ -161,6 +165,7 @@ async function getIssueById(req, res) {
         res.status(500).json({ message: "Server error!" });
     }
 }
+
 
 module.exports = {
     createIssue,

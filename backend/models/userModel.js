@@ -20,6 +20,32 @@ const userSchema = new Schema({
         required: true
     },
 
+    // PROFILE DETAILS
+    fullName: {
+        type: String,
+        default: ""
+    },
+
+    bio: {
+        type: String,
+        default: ""
+    },
+
+    avatar: {
+        type: String,
+        default: ""
+    },
+
+    location: {
+        type: String,
+        default: ""
+    },
+
+    website: {
+        type: String,
+        default: ""
+    },
+
     repositories: {
         type: [{
             type: Schema.Types.ObjectId,

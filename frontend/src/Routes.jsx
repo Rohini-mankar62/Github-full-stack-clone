@@ -59,6 +59,10 @@ const ProjectRoutes = () => {
             path: "/profile",
             element: <Profile />,
         },
+        {
+            path: "/profile/:userId",
+            element: <Profile />,
+        },
     ]);
 
     return element;

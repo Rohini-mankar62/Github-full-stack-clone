@@ -21,6 +21,10 @@ const IssueSchema = new Schema({
         ref: "Repository",
         required: true,
     },
+    labels: [{
+        type: Schema.Types.ObjectId,
+        ref: "Label"
+    }]
 });
 
 const Issue = mongoose.model("Issue", IssueSchema);

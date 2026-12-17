@@ -23,7 +23,7 @@ const Login = () => {
 
     try {
       setLoading(true);
-      const res = await axios.post("https://github-full-stack-clone.onrender.com/login", {
+      const res = await axios.post("http://localhost:3000/login", {
         email: email,
         password: password,
       });
@@ -35,11 +35,14 @@ const Login = () => {
       setLoading(false);
 
       window.location.href = "/";
-    } catch (err) {
-      console.error(err);
-      alert("Login Failed!");
-      setLoading(false);
-    }
+    }  catch (err) {
+    console.log("LOGIN ERROR:", err.response?.data);
+    console.log("STATUS:", err.response?.status);
+
+    alert(err.response?.data?.message || "Login Failed!");
+
+    setLoading(false);
+}
   };
 
   return (
@@ -51,7 +54,7 @@ const Login = () => {
       <div className="login-box-wrapper">
         <div className="login-heading">
 <div style={{ padding: "8px" }}>
-  <h2>Sign Up</h2>
+  <h2>Login</h2>
 </div>
         </div>
         <div className="login-box">
