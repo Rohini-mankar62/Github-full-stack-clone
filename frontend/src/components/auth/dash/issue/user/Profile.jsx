@@ -19,9 +19,9 @@ const Profile = () => {
 
       if (userId) {
         try {
-          const response = await axios.get(
-            `http://localhost:3000/userProfile/${userId}`
-          );
+        const response = await axios.get(
+  `https://github-full-stack-clone.onrender.com/userProfile/${userId}`
+);
           setUserDetails(response.data.user);
         } catch (err) {
           console.error("Cannot fetch user details: ", err);

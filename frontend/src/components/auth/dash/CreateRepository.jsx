@@ -30,7 +30,7 @@ const CreateRepository = () => {
       setLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:3000/repo/create", {
+      const response = await fetch("https://github-full-stack-clone.onrender.com/repo/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

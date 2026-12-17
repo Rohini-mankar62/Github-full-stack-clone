@@ -25,10 +25,9 @@ const Dashboard = () => {
 
       try {
         const [repoResponse, userResponse] = await Promise.all([
-          fetch(`http://localhost:3000/repo/user/${userId}`),
-          axios.get(`http://localhost:3000/userProfile/${userId}`)
-        ]);
-
+  fetch(`https://github-full-stack-clone.onrender.com/repo/user/${userId}`),
+  axios.get(`https://github-full-stack-clone.onrender.com/userProfile/${userId}`)
+]);
         if (repoResponse.ok) {
           const data = await repoResponse.json();
 

@@ -10,10 +10,9 @@ const RepositoryDetails = () => {
   useEffect(() => {
     const fetchRepository = async () => {
       try {
-        const response = await fetch(
-          `http://localhost:3000/repo/${id}`
-        );
-
+       const response = await fetch(
+  `https://github-full-stack-clone.onrender.com/repo/${id}`
+);
         const data = await response.json();
 
         if (response.ok) {
