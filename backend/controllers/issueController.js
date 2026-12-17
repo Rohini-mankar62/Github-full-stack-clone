@@ -1,103 +1,171 @@
+
 const mongoose = require("mongoose");
-const Repository = require("../models/repoModel");
-const User = require("../models/userModel");
 const Issue = require("../models/issueModel");
 
+// CREATE ISSUE
 async function createIssue(req, res) {
-  const { title, description } = req.body;
-  const { id } = req.params;
+    const { title, description } = req.body;
+    const repository = req.repository;
 
-  try {
-    const issue = new Issue({
-      title,
-      description,
-      repository: id,
-    });
+    try {
+        if (!title || !description) {
+            return res.status(400).json({
+                message: "Title and description are required!"
+            });
+        }
 
-    await issue.save();
+        const issue = new Issue({
+            title,
+            description,
+            repository: repository._id
+        });
 
-    res.status(201).json(issue);
-  } catch (err) {
-    console.error("Error during issue creation : ", err.message);
-    res.status(500).send("Server error");
-  }
+        await issue.save();
+
+        repository.issues.push(issue._id);
+        await repository.save();
+
+        res.status(201).json({
+            message: "Issue created successfully!",
+            issue
+        });
+
+    } catch (err) {
+        console.error("Issue creation error:", err.message);
+        res.status(500).json({ message: "Server error!" });
+    }
 }
 
+// UPDATE ISSUE
 async function updateIssueById(req, res) {
-  const { id } = req.params;
-  const { title, description, status } = req.body;
-  try {
-    const issue = await Issue.findById(id);
+    const { id } = req.params;
+    const { title, description, status } = req.body;
 
-    if (!issue) {
-      return res.status(404).json({ error: "Issue not found!" });
+    try {
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid issue ID!"
+            });
+        }
+
+        const issue = await Issue.findOne({
+            _id: id,
+            repository: req.repository._id
+        });
+
+        if (!issue) {
+            return res.status(404).json({
+                message: "Issue not found in this repository!"
+            });
+        }
+
+        if (title !== undefined) issue.title = title;
+        if (description !== undefined) issue.description = description;
+        if (status !== undefined) issue.status = status;
+
+        await issue.save();
+
+        res.json({
+            message: "Issue updated successfully!",
+            issue
+        });
+
+    } catch (err) {
+        console.error("Issue update error:", err.message);
+        res.status(500).json({ message: "Server error!" });
     }
-
-    issue.title = title;
-    issue.description = description;
-    issue.status = status;
-
-    await issue.save();
-
-    res.json(issue, { message: "Issue updated" });
-  } catch (err) {
-    console.error("Error during issue updation : ", err.message);
-    res.status(500).send("Server error");
-  }
 }
 
+// DELETE ISSUE
 async function deleteIssueById(req, res) {
-  const { id } = req.params;
+    const { id } = req.params;
 
-  try {
-    const issue = Issue.findByIdAndDelete(id);
+    try {
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid issue ID!"
+            });
+        }
 
-    if (!issue) {
-      return res.status(404).json({ error: "Issue not found!" });
+        const issue = await Issue.findOneAndDelete({
+            _id: id,
+            repository: req.repository._id
+        });
+
+        if (!issue) {
+            return res.status(404).json({
+                message: "Issue not found in this repository!"
+            });
+        }
+
+        await req.repository.updateOne({
+            $pull: { issues: issue._id }
+        });
+
+        res.json({
+            message: "Issue deleted successfully!"
+        });
+
+    } catch (err) {
+        console.error("Issue deletion error:", err.message);
+        res.status(500).json({ message: "Server error!" });
     }
-    res.json({ message: "Issue deleted" });
-  } catch (err) {
-    console.error("Error during issue deletion : ", err.message);
-    res.status(500).send("Server error");
-  }
 }
 
+// GET ALL ISSUES
 async function getAllIssues(req, res) {
-  const { id } = req.params;
+    const { id } = req.params;
 
-  try {
-    const issues = Issue.find({ repository: id });
+    try {
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid repository ID!"
+            });
+        }
 
-    if (!issues) {
-      return res.status(404).json({ error: "Issues not found!" });
+        const issues = await Issue.find({
+            repository: id
+        }).sort({ _id: -1 });
+
+        res.status(200).json(issues);
+
+    } catch (err) {
+        console.error("Issue fetching error:", err.message);
+        res.status(500).json({ message: "Server error!" });
     }
-    res.status(200).json(issues);
-  } catch (err) {
-    console.error("Error during issue fetching : ", err.message);
-    res.status(500).send("Server error");
-  }
 }
 
+// GET SINGLE ISSUE
 async function getIssueById(req, res) {
-  const { id } = req.params;
-  try {
-    const issue = await Issue.findById(id);
+    const { id } = req.params;
 
-    if (!issue) {
-      return res.status(404).json({ error: "Issue not found!" });
+    try {
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid issue ID!"
+            });
+        }
+
+        const issue = await Issue.findById(id);
+
+        if (!issue) {
+            return res.status(404).json({
+                message: "Issue not found!"
+            });
+        }
+
+        res.json(issue);
+
+    } catch (err) {
+        console.error("Issue fetching error:", err.message);
+        res.status(500).json({ message: "Server error!" });
     }
-
-    res.json(issue);
-  } catch (err) {
-    console.error("Error during issue updation : ", err.message);
-    res.status(500).send("Server error");
-  }
 }
 
 module.exports = {
-  createIssue,
-  updateIssueById,
-  deleteIssueById,
-  getAllIssues,
-  getIssueById,
+    createIssue,
+    updateIssueById,
+    deleteIssueById,
+    getAllIssues,
+    getIssueById
 };
